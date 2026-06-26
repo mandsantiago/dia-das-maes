@@ -247,24 +247,7 @@
         .faq-item.open .faq-answer { max-height: 300px; }
         .faq-item.open .faq-icon { transform: rotate(180deg); }
         .faq-icon { transition: transform 0.3s ease; }
-        .edit-mode-toggle { position: fixed; bottom: 30px; right: 30px; z-index: 45; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #F43F7A, #8B5CF6); color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 30px rgba(244,63,122,0.3); transition: all 0.3s ease; }
-        .edit-mode-toggle:hover { transform: scale(1.1); }
-        .edit-mode-panel { position: fixed; top: 0; right: 0; width: 100%; max-width: 500px; height: 100vh; background: white; z-index: 50; transform: translateX(100%); transition: transform 0.3s ease; overflow-y: auto; box-shadow: -4px 0 20px rgba(0,0,0,0.1); }
-        .edit-mode-panel.active { transform: translateX(0); }
-        .edit-mode-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); z-index: 40; display: none; }
-        .edit-mode-overlay.active { display: block; }
-        .edit-mode-header { position: sticky; top: 0; background: linear-gradient(135deg, #F43F7A, #8B5CF6); color: white; padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        .edit-mode-content { padding: 20px; }
-        .edit-form-group { margin-bottom: 20px; padding: 16px; background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 12px; }
-        .edit-form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: #666; margin-bottom: 8px; }
-        .edit-form-group input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; font-family: monospace; }
-        .edit-form-group input:focus { outline: none; border-color: #F43F7A; box-shadow: 0 0 0 3px rgba(244,63,122,0.1); }
-        .edit-actions { display: flex; gap: 10px; margin-top: 20px; }
-        .edit-actions button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
-        .btn-save { background: linear-gradient(135deg, #F43F7A, #8B5CF6); color: white; }
-        .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(244,63,122,0.3); }
-        .btn-cancel { background: #f0f0f0; color: #666; }
-        .btn-cancel:hover { background: #e0e0e0; }
+
     </style>
 </head>
 <body class="bg-rose-50 text-gray-800 overflow-x-hidden">
@@ -465,26 +448,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Edit Mode Panel -->
-    <div id="editModeOverlay" class="edit-mode-overlay"></div>
-    <div id="editModePanel" class="edit-mode-panel">
-        <div class="edit-mode-header">
-            <div class="flex items-center justify-between">
-                <h2 class="text-lg font-semibold">Editar Links dos Presentes</h2>
-                <button onclick="closeEditMode()" class="text-white hover:opacity-80 transition-opacity">
-                    <span class="iconify" data-icon="mdi:close" data-width="24"></span>
-                </button>
-            </div>
-            <p class="text-sm opacity-90 mt-2">Atualize os links dos presentes abaixo</p>
-        </div>
-        <div class="edit-mode-content" id="editFormContainer"></div>
-    </div>
-
-    <!-- Edit Mode Toggle Button -->
-    <button id="editModeBtn" class="edit-mode-toggle" onclick="toggleEditMode()" title="Editar links">
-        <span class="iconify" data-icon="mdi:pencil" data-width="24"></span>
-    </button>
 
     <!-- Footer -->
     <footer class="bg-white border-t border-rose-100/50 py-12">
@@ -893,97 +856,7 @@
         });
     });
 
-    let editMode = false;
-    let productLinks = {};
-    let carouselLinks = {};
 
-    function loadSavedLinks() {
-        const saved = localStorage.getItem('productLinks');
-        if (saved) productLinks = JSON.parse(saved);
-        const savedCarousel = localStorage.getItem('carouselLinks');
-        if (savedCarousel) carouselLinks = JSON.parse(savedCarousel);
-    }
-
-    function saveLinks() {
-        localStorage.setItem('productLinks', JSON.stringify(productLinks));
-        localStorage.setItem('carouselLinks', JSON.stringify(carouselLinks));
-    }
-
-    function applyProductLinks() {
-        loadSavedLinks();
-        document.querySelectorAll('.product-card').forEach((card, index) => {
-            const key = 'product_' + index;
-            if (productLinks[key]) card.href = productLinks[key];
-        });
-        document.querySelectorAll('.carousel-card').forEach((card, index) => {
-            const key = 'carousel_' + index;
-            if (carouselLinks[key]) card.href = carouselLinks[key];
-        });
-    }
-
-    function toggleEditMode() {
-        editMode = !editMode;
-        if (editMode) openEditMode();
-        else closeEditMode();
-    }
-
-    function openEditMode() {
-        editMode = true;
-        document.getElementById('editModeOverlay').classList.add('active');
-        document.getElementById('editModePanel').classList.add('active');
-        document.getElementById('editModeBtn').classList.add('active');
-        renderEditForm();
-    }
-
-    function closeEditMode() {
-        editMode = false;
-        document.getElementById('editModeOverlay').classList.remove('active');
-        document.getElementById('editModePanel').classList.remove('active');
-        document.getElementById('editModeBtn').classList.remove('active');
-    }
-
-    function renderEditForm() {
-        loadSavedLinks();
-        const container = document.getElementById('editFormContainer');
-        let html = '';
-        html += '<div class="mb-6"><h3 class="font-semibold text-gray-800 mb-4">Presentes por Idade</h3>';
-        document.querySelectorAll('.product-card').forEach((card, index) => {
-            const key = 'product_' + index;
-            const name = card.querySelector('h4')?.textContent || 'Produto ' + (index + 1);
-            const currentLink = productLinks[key] || '#';
-            html += `<div class="edit-form-group"><label>${name}</label><input type="text" id="link_${key}" value="${currentLink}" placeholder="https://exemplo.com"></div>`;
-        });
-        html += '</div>';
-        html += '<div class="mb-6"><h3 class="font-semibold text-gray-800 mb-4">Ideias de Presente</h3>';
-        document.querySelectorAll('.carousel-card').forEach((card, index) => {
-            const key = 'carousel_' + index;
-            const name = card.querySelector('h3')?.textContent || 'Ideia ' + (index + 1);
-            const currentLink = carouselLinks[key] || '#';
-            html += `<div class="edit-form-group"><label>${name}</label><input type="text" id="link_${key}" value="${currentLink}" placeholder="https://exemplo.com"></div>`;
-        });
-        html += '</div>';
-        html += '<div class="edit-actions"><button class="btn-save" onclick="saveEditedLinks()">Salvar Alteracoes</button><button class="btn-cancel" onclick="closeEditMode()">Cancelar</button></div>';
-        container.innerHTML = html;
-    }
-
-    function saveEditedLinks() {
-        productLinks = {};
-        carouselLinks = {};
-        document.querySelectorAll('[id^="link_product_"]').forEach(input => {
-            const key = input.id.replace('link_', '');
-            if (input.value && input.value !== '#') productLinks[key] = input.value;
-        });
-        document.querySelectorAll('[id^="link_carousel_"]').forEach(input => {
-            const key = input.id.replace('link_', '');
-            if (input.value && input.value !== '#') carouselLinks[key] = input.value;
-        });
-        saveLinks();
-        applyProductLinks();
-        showToast('Links salvos com sucesso! 🎉');
-        closeEditMode();
-    }
-
-    applyProductLinks();
     </script>
 </body>
 </html>
