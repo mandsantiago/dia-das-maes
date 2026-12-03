@@ -28,7 +28,7 @@ itens:
     fiqueDeOlho: "Os filmes são vendidos à parte e cada foto tem custo. Vale mandar um pacote de filme junto com a câmera."
   - id: perfumes-belezanaweb
     porQue: "Perfume continua entre os presentes mais pedidos, e por um bom motivo: é pessoal e faz parte do dia a dia. A loja reúne marcas nacionais e importadas em várias faixas de preço."
-    fiqueDeOlho: "Se não sabe o gosto dela, observe o perfume que ela já usa e procure algo da mesma família olfativa (floral, frutado, amadeirado). Na dúvida, kits com miniaturas são mais seguros."
+    fiqueDeOlho: "Se não sabe o gosto dela, observe o perfume que ela já usa e procure algo da mesma família olfativa (floral, frutado, amadeirado). Você também pode fazer esse [teste de perfumes](https://app.meuperfumeideal.com.br/)."
   - id: orquidea-giuliana
     porQue: "Flor que dura: com cuidados simples, a orquídea floresce de novo e vira lembrança do Dia das Mães por muito tempo. Boa escolha para quem gosta de plantas e de casa bem cuidada."
     fiqueDeOlho: "Entregas de flores lotam na semana do Dia das Mães. Agende com antecedência e confira se a loja entrega no CEP dela."

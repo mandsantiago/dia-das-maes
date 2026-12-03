@@ -1,26 +1,98 @@
-slug,grupo,fase,nome_curto,palavra_chave,variacoes,perfil_leitora,angulo_unico,perguntas_faq,relacionadas
-presente-dia-das-maes-barato,preco,1,Presentes baratos,presente dia das mães barato,presente dia das mães criativo e barato; presente dia das mães simples; sugestão presente dia das mães barato,"Filhos e filhas com orçamento apertado que querem dar algo com cara de cuidado, não de lembrancinha qualquer","Mostrar que barato não precisa parecer barato: ideias abaixo de R$ 80 organizadas por faixa (até 30, até 50, até 80), com dicas de embalagem e combinação que valorizam o presente",,presente-dia-das-maes-ate-50-reais;presente-dia-das-maes-criativo;presente-dia-das-maes-feito-a-mao;presente-dia-das-maes-para-imprimir
-presente-dia-das-maes-ate-50-reais,preco,2,Até 50 reais,presente dia das mães até 50 reais,o que dar de presente para mãe com 50 reais; presente para mãe até 50 reais; presente dia das mães 50 reais,Quem tem exatamente R$ 50 e quer o melhor uso possível desse valor,"Lista fechada só com itens que cabem em R$ 50 (preço conferido), mais combinações de 2 itens que somam até R$ 50",,presente-dia-das-maes-barato;presente-dia-das-maes-ate-100-reais;kit-presente-dia-das-maes
-presente-dia-das-maes-ate-100-reais,preco,2,Até 100 reais,presente para mãe até 100 reais,presente dia das mães 100 reais,"Quem quer um presente ""de verdade"" sem passar de R$ 100","Presentes que parecem mais caros do que são, de R$ 50 a R$ 100, com comparação do que se ganha em cada faixa",,presente-dia-das-maes-ate-50-reais;presente-dia-das-maes-barato;presente-dia-das-maes-personalizado
-presente-dia-das-maes-criativo,estilo,1,Presentes criativos,presente dia das mães criativo,presente dia das mães diferentes; presente dia das mães original; ideias criativas,Quem quer fugir de perfume e flores e surpreender,"Ideias para comprar que saem do óbvio, separadas por tipo de surpresa (experiência, memória, hobby novo, humor), com o ""efeito uau"" de cada uma",,presente-dia-das-maes-personalizado;presente-dia-das-maes-feito-a-mao;presente-para-mae-que-tem-tudo
-presente-dia-das-maes-personalizado,estilo,1,Personalizados,presente dia das mães personalizado,caneca personalizada; presente com fotos; colar com nomes; personalizada presente dia das mães,"Quem quer um presente com nome, foto ou data e precisa saber prazos de produção","Guia de personalizados com o prazo de produção e entrega de cada tipo, e um calendário de ""até quando encomendar"" para chegar antes do Dia das Mães",,presente-dia-das-maes-criativo;presente-dia-das-maes-feito-a-mao;presente-dia-das-maes-para-avo
-presente-dia-das-maes-feito-a-mao,estilo,2,Feitos à mão,presente dia das mães feito à mão,caseiro; de papel; artesanal; DIY; faça você mesmo; para fazer em casa,Adultos e crianças que querem fazer o presente com as próprias mãos,"Ideias para fazer, com nível de dificuldade, tempo e materiais de cada uma; separa o que uma criança faz sozinha do que precisa de adulto",,presente-dia-das-maes-escola;presente-dia-das-maes-para-imprimir;presente-dia-das-maes-barato
-kit-presente-dia-das-maes,estilo,1,Kits e cestas,kit presente dia das mães,kits presente dia das mães; cestas de presente dia das mães; cesta de café da manhã; caixa presente,"Quem prefere um presente pronto e completo, ou quer montar o próprio kit","Kits prontos comparados (o que vem dentro, para quem serve) + roteiro para montar um kit próprio por tema (spa, café, cozinha)",,presente-dia-das-maes-boticario;presente-dia-das-maes-natura;kit-granado-presente
-presente-dia-das-maes-para-imprimir,estilo,2,Para imprimir,vale presente dia das mães,presente dia das mães para imprimir; cartão presente; vale presente para editar,Quem precisa de algo de última hora ou quer dar uma experiência em forma de vale,"Modelos de vale-presente e cartões para imprimir, com ideias de vales que valem muito (um dia de folga, jantar, passeio)",,presente-dia-das-maes-feito-a-mao;presente-dia-das-maes-barato
-presente-dia-das-maes-corporativo,ocasiao,1,Corporativo,presente dia das mães corporativo,presente dia das mães empresa; para funcionárias; para clientes,"RH, gestores e donos de pequenos negócios presenteando funcionárias ou clientes","Opções por faixa de orçamento por pessoa e quantidade, com prazos de pedido em volume, personalização com logo e cuidados (incluir quem não é mãe biológica)",,kit-presente-dia-das-maes;presente-dia-das-maes-personalizado
-presente-dia-das-maes-escola,ocasiao,2,Para escola,presente dia das mães para escola,presente dia das mães escola; educação infantil; lembrancinha escolar; para professora,Professoras e coordenadoras de educação infantil e ensino fundamental,"Atividades por faixa etária da turma, custo por aluno e materiais, pensando também em famílias com configurações diversas",,presente-dia-das-maes-feito-a-mao;presente-dia-das-maes-para-imprimir
-presente-dia-das-maes-para-sogra,para-quem,1,Para a sogra,presente dia das mães sogra,presente dia das mães para sogra; dia das mães presente para sogra,Genros e noras que querem acertar sem ser íntimos demais nem impessoais,"O equilíbrio entre pessoal e respeitoso: o que costuma agradar, o que evitar, e como dar junto com o(a) parceiro(a)",,presente-dia-das-maes-para-esposa;kit-presente-dia-das-maes;presente-para-mae-que-tem-tudo
-presente-dia-das-maes-para-esposa,para-quem,2,Para a esposa,presente dia das mães para esposa,presente para a mãe dos meus filhos,Parceiros que querem presentear a mãe dos filhos (com ou sem ajuda das crianças),"Presentes que reconhecem a mulher, não só a função de mãe: descanso, tempo para ela, e como envolver os filhos",,presente-dia-das-maes-para-sogra;presente-dia-das-maes-personalizado
-presente-dia-das-maes-para-avo,para-quem,2,Para a avó,presente dia das mães para avó,presente dia das mães vovó; para avós,Netos e filhos presenteando a avó,"Presentes que conectam gerações (memórias, fotos, tempo com os netos) e conforto",,presente-para-mae-idosa;presente-dia-das-maes-personalizado
-presente-dia-das-maes-para-gravida,para-quem,2,Para grávida,presente para mãe grávida,presente dia das mães grávida; gestante,"Parceiros, amigas e familiares de uma gestante","Presentes seguros e úteis na gestação, com o que evitar (fragrâncias fortes, certos cosméticos) e ideias por trimestre",,presente-para-mae-de-primeira-viagem;presente-dia-das-maes-personalizado
-presente-para-mae-de-primeira-viagem,para-quem,1,Mãe de primeira viagem,presente para mãe de primeira viagem,presente para mãe de recém-nascido; presente na maternidade; presente dia das mães primeira viagem,"Quem vai visitar ou presentear uma mãe recente, inclusive no 1º Dia das Mães dela","Presentes para a mãe (não para o bebê): descanso, praticidade no puerpério e lembranças do 1º Dia das Mães",,presente-dia-das-maes-para-gravida;presente-dia-das-maes-personalizado
-presente-dia-das-maes-mae-de-pet,para-quem,2,Mãe de pet,presente para mãe de pet,mãe de cachorro; mãe de gato; dia das mães para mãe de pet,Quem quer homenagear uma tutora apaixonada,"Presentes com tema pet (retratos, acessórios combinando) e mimos para os dois",,presente-dia-das-maes-personalizado;presente-dia-das-maes-criativo
-presente-para-mae-idosa,para-quem,2,Mãe idosa,presente para mãe idosa,"presente para mãe de 60, 70, 80 anos; presente dia das mães idosas",Filhos de mães com mais de 60 anos,"Conforto, segurança e afeto por fase (60+, 70+, 80+), com atenção a facilidade de uso e acessibilidade",,presente-dia-das-maes-para-avo;presente-para-mae-que-mora-longe
-presente-para-mae-que-tem-tudo,perfil,2,Mãe que tem tudo,o que dar de presente para mãe que tem tudo,mãe que não gosta de nada; mãe difícil de presentear,"Quem trava todo ano porque a mãe ""não precisa de nada""","Presentes que não ocupam espaço: experiências, versões premium do que ela já usa, tempo juntos e consumíveis",,presente-dia-das-maes-criativo;presente-dia-das-maes-para-imprimir
-presente-para-mae-que-gosta-de-cozinhar,perfil,2,Mãe que cozinha,presente para mãe que gosta de cozinhar,eletrodomésticos; utensílios de cozinha,Filhos de mães que vivem na cozinha,"Utensílios que ela não compraria para si mesma, por nível (iniciante, cozinheira de mão cheia, confeiteira)",,presente-para-mae-que-tem-tudo;kit-presente-dia-das-maes
-presente-para-mae-que-gosta-de-viajar,perfil,2,Mãe viajante,presente para mãe que gosta de viajar,acessórios de viagem,Filhos de mães que adoram viajar,"Itens de viagem que fazem diferença real, separados por tipo de viagem, e presentes-experiência",,presente-para-mae-que-tem-tudo;presente-dia-das-maes-criativo
-presente-para-mae-que-mora-longe,perfil,2,Mãe que mora longe,presente para mãe que mora longe,dia das mães a distância; presente por entrega,Quem não vai estar junto no Dia das Mães,"Presentes que chegam bem pelo correio ou delivery, prazos de entrega e ideias para estar presente mesmo longe",,presente-para-mae-idosa;kit-presente-dia-das-maes
-presente-para-mae-fitness,perfil,2,Mãe fitness,presente para mãe fitness,presente para mãe atleta; mãe que corre; mãe que treina,"Filhos de mães que treinam, correm ou praticam esporte","Equipamentos e acessórios por modalidade (corrida, academia, yoga) e recuperação muscular",,presente-para-mae-que-tem-tudo;presente-dia-das-maes-criativo
-presente-dia-das-maes-boticario,marca,1,Boticário,presente dia das mães boticário,o boticário kit presente dia das mães; eudora,Quem já decidiu por Boticário/Eudora e quer escolher o kit certo,"Comparação dos kits por linha (fragrância, corpo, maquiagem) e para que perfil de mãe cada um combina",,presente-dia-das-maes-natura;kit-granado-presente;kit-presente-dia-das-maes
-presente-dia-das-maes-natura,marca,2,Natura,presente dia das mães natura,kit natura dia das mães,Quem quer presentear com Natura,Comparação dos kits por linha e para que perfil de mãe cada um combina,,presente-dia-das-maes-boticario;kit-granado-presente
-kit-granado-presente,marca,1,Kit Granado,kit granado presente,kit granado presente lata; kit granado feminino,Quem busca um kit Granado para presentear (Dia das Mães e outras datas),"Comparação dos kits Granado por linha e fragrância, para quem cada um combina e diferença entre Granado e Phebo",,presente-dia-das-maes-boticario;presente-dia-das-maes-natura;kit-presente-dia-das-maes
+slug;grupo;fase;nome_curto;palavra_chave;variacoes;perfil_leitora;angulo_unico;perguntas_faq;relacionadas
+presente-dia-das-maes-barato;preco;1;Presentes baratos;presente dia das mães barato;presente dia das mães criativo e barato;;Presentes simples e singelos que demonstram amor mas custam até R$60;"O que dar de presente para mãe de até R$50?
+O que dar de presente simples e barato?
+O que os mães gostam de ganhar?
+O que dar de presente até 20 reais?";
+presente-dia-das-maes-ate-50-reais;preco;2;Até 50 reais;presente dia das mães até 50 reais;o que dar de presente para mãe com 50 reais;;Presentes singelos que demonstram amor mas custam até R$50;"O que dar de presente para mãe de até R$50?
+O que dar de presente até R$50?
+O que dar de presente de dia das mães barato?
+O que dar para fazer com R$50?";
+presente-dia-das-maes-ate-100-reais;preco;2;Até 100 reais;presente para mãe até 100 reais;presente dia das mães 100 reais;"Quem quer um presente ""de verdade"" sem passar de R$ 100";Presentes que parecem mais caros do que são, de R$ 50 a R$ 100, com comparação do que se ganha em cada faixa;"O que dar de presente para mãe até 100 reais?
+O que dar de presente até 100 reais?
+O que dar de presente de Dia das Mães barato?
+O que dar de presente de Dia das Mães de até R$50?";presente-dia-das-maes-ate-50-reais
+presente-dia-das-maes-criativo;estilo;1;Presentes criativos;presente dia das mães criativo;presente dia das mães diferentes;;Presentes diferentes, criativos, fora do comum quando se pensa em presente para mãe, exemplo um voucher para pular de paraquedas.;"O que toda mãe gostaria de ganhar?
+O que fazer de diferente no dia das mães?
+O que dar para uma mãe que já tem tudo?
+Como dar presente de forma criativa?";
+presente-dia-das-maes-personalizado;estilo;1;Personalizados;presente dia das mães personalizado;caneca personalizada;;Presentes que podem ser personalizados com nomes e ou fotos.;"O que dar de diferente no dia das mães?
+Que presente personalizado posso oferecer no dia das mães?
+Como dar presente de forma criativa?
+O que dar de presente para mãe que já tem tudo?";
+presente-dia-das-maes-feito-a-mao;estilo;2;Feitos à mão;presente dia das mães feito à mão;caseiro;;Presentes que podem ser feitos pela pessoa que irá presentear, presentes DIY;"O que dar de presente para mãe feito à mão?
+Qual é um presente simples e barato para o Dia das Mães?
+Como fazer uma lembrancinha simples do Dia das Mães?
+O que dar de presente feito à mão?";
+kit-presente-dia-das-maes;estilo;1;Kits e cestas;kit presente dia das mães;kits presente dia das mães;;Kits com diversos produtos de diversos tipos;"O que dar de presente no Dia das Mães?
+Qual é o kit do Dia das Mães do Boticário para 2026?
+O que toda mãe gosta de ganhar?
+O que dar para uma mãe que já tem tudo?";
+presente-dia-das-maes-para-imprimir;estilo;2;Para imprimir;vale presente dia das mães;presente dia das mães para imprimir;;Presentes que a pessoa pode imprimir em casa;"Como fazer presente para o dia das mães com papel?
+Que presente personalizado posso oferecer para o Dia das Mães?
+O que dar no dia das mães criativo?
+Como fazer uma lembrancinha simples do dia das mães?";
+presente-dia-das-maes-corporativo;ocasiao;1;Corporativo;presente dia das mães corporativo;presente dia das mães empresa;;Dicas de presentes para quem irá dar uma lembrança para mães que trabalham em uma empresa (presentes que o RH irá dar para as funcionárias);"O que dar de presente corporativo?
+O que fazer de Dia das Mães na empresa?
+Qual é o melhor presente para dar de Dia das Mães?
+O que são presentes corporativos?";
+presente-dia-das-maes-escola;ocasiao;2;Para escola;presente dia das mães para escola;presente dia das mães escola;;Presentes que a escola irá presentear as mães dos filhos que ali estudam;"O que dar para o dia das mães na escola?
+O que dar de presente no dia das mães criativo?
+O que dar de presente para a escola?
+O que as mães mais gostam de ganhar?";
+presente-dia-das-maes-para-sogra;para-quem;1;Para a sogra;presente dia das mães sogra;presente dia das mães para sogra;;Para quem vai presentear a sogra no dia das mães, que demonstram a gratidão.;"O que mandar de Feliz Dia das Mães para sogra?
+Qual presente posso oferecer à minha sogra que tem tudo?
+O que dar de diferente no Dia das Mães?
+Como agradar a sogra?";
+presente-dia-das-maes-para-esposa;para-quem;2;Para a esposa;presente dia das mães para esposa;presente para a mãe dos meus filhos;Parceiros que querem presentear a mãe dos filhos (com ou sem ajuda das crianças);Presentes que reconhecem a mulher, não só a função de mãe: descanso, tempo para ela, e como envolver os filhos;"Qual é o melhor presente que a esposa pode ganhar?
+O que toda mãe gosta de ganhar?
+O que dar de presente para uma mãe que já tem tudo?
+Como surpreender a sua esposa?";presente-dia-das-maes-para-sogra
+presente-dia-das-maes-para-avo;para-quem;2;Para a avó;presente dia das mães para avó;presente dia das mães vovó;;Presentes que reconhecem que a avó também teve seu papel na criação seja de maneira direta ou indireta, que demonstrem gratidão e respeito.;"O que dar de dia das mães para avó?
+O que vó gosta de ganhar?
+O que presentear uma mãe idosa?
+O que presentear a um avó?";
+presente-dia-das-maes-para-gravida;para-quem;2;Para grávida;presente para mãe grávida;presente dia das mães grávida;;Presentes que emocionem a mãe que está esperando seu filho na barriga;"O que dar de dia das mães para uma grávida?
+Pode dar feliz dia das mães para grávidas?
+Que presente posso oferecer a uma grávida?
+Qual flor representa a gravidez?";
+presente-para-mae-de-primeira-viagem;para-quem;1;Mãe de primeira viagem;presente para mãe de primeira viagem;presente para mãe de recém-nascido;;Presentes que reconhecem a mãe como uma mulher que está passando pelo período mais difícil mas também o mais lindo da vida dela tendo um filho pela primeira vez.;"O que presentear uma mãe de primeira viagem?
+Que livro devo presentear a uma mãe de primeira viagem?
+Como posso parabenizar uma mamãe de primeira viagem?
+O que dar para uma mãe pós-parto?";
+presente-dia-das-maes-mae-de-pet;para-quem;2;Mãe de pet;presente para mãe de pet;mãe de cachorro;;Para mas mamães que optaram por não ter filhos humanos mas cuidam com todo amor e zelo de seus pets.;"O que dar para mãe de pet no dia das mães?
+O que dar de presente para quem gosta de pet?
+O que posso dar de presente para o Dia das Mães?
+Que presente posso oferecer à mãe de um gato?";
+presente-para-mae-idosa;para-quem;2;Mãe idosa;presente para mãe idosa;presente para mãe de 60, 70, 80 anos;;Presentes que demonstram carinho e respeito pela mulher que por anos teve um papel de mãe ativa e que agora tem todo o tempo para cuidar de si mesma.;"O que dar de presente a uma mãe idosa?
+Qual presente seria ideal para uma mãe de 75 anos?
+Que presente posso oferecer à minha mãe de 80 anos?
+O que idosos gostam de ganhar de presente?";
+presente-para-mae-que-tem-tudo;perfil;2;Mãe que tem tudo;o que dar de presente para mãe que tem tudo;mãe que não gosta de nada;;Presentes que surpreendem a mulher que já tem bastante coisa, presentes que tragram mais experiência do que um presente físico.;"Que presente posso oferecer para uma mãe que já tem tudo?
+O que dar de presente para quem já tem tudo?
+O que dar de presente no dia das mães criativo?
+O que toda mãe gostaria de ganhar?";
+presente-para-mae-que-gosta-de-cozinhar;perfil;2;Mãe que cozinha;presente para mãe que gosta de cozinhar;eletrodomésticos;;Presentes para aquelas mães que tem a culinária como paixão. Que gostam de cozinhar.;"O que presentear quem gosta de cozinhar?
+Qual é o presente que as mães mais gostam?
+Qual é o melhor presente para um chefe de cozinha?
+O que fazer para gostar de cozinhar?";
+presente-para-mae-que-gosta-de-viajar;perfil;2;Mãe viajante;presente para mãe que gosta de viajar;acessórios de viagem;Filhos de mães que adoram viajar;Itens de viagem que fazem diferença real, separados por tipo de viagem, e presentes-experiência;"O que dar de presente para uma pessoa que gosta muito de viajar?
+Qual é o presente que as mães mais gostam?
+Que presente posso oferecer a uma mãe de primeira viagem?
+O que comprar para quem viaja muito?";presente-para-mae-que-tem-tudo
+presente-para-mae-que-mora-longe;perfil;2;Mãe que mora longe;presente para mãe que mora longe;dia das mães a distância;;Presentes que podem ser comprados online e mandados entregar na casa da mãe ou vouchers para que ela possa comprar online ou em lojas da cidade dela.;"O que dar de presente para uma mãe no Dia das Mães?
+O que dar para uma mãe que já tem tudo?
+O que toda mãe gosta de ganhar?
+O que presentear uma mãe idosa?";
+presente-para-mae-fitness;perfil;2;Mãe fitness;presente para mãe fitness;presente para mãe atleta;;Para mães que colocam a atividade física como uma prioridade na vida. Mães atletas, mães que estão sempre na academia. Divido por tipos como mãe corredora, mãe que joga beach tenis, mãe que faz natação, mãe que joga volei...;"O que dar de presente para uma mãe fitness?
+O que dar de presente para quem é fitness?
+O que dar de mimo para o dia das mães?
+O que dar de presente para Maromba?";
+presente-dia-das-maes-boticario;marca;1;Boticário;presente dia das mães boticário;o boticário kit presente dia das mães;;Dica dos melhores presentes do Boticário para a mãe, focar mais  nas maquiagens, produtos de skin care e hidratantes, já que perfume é algo mais complexo.;"Qual mimo da Boticário esse mês?
+Qual é o comercial do Boticário para o Dia das Mães em 2026?
+Qual é o melhor presente para dar de Dia das Mães?
+Quais os kits do Boticário para o Dia das Mães?";
+presente-dia-das-maes-natura;marca;2;Natura;presente dia das mães natura;kit natura dia das mães;Quem quer presentear com Natura;Comparação dos kits por linha e para que perfil de mãe cada um combina;"Qual é a campanha da Natura para o Dia das Mães em 2026?
+O que dar de presente na Natura?
+Qual é o melhor presente para dar de dia das mães?
+Qual é o brinde da Natura para 2026?";presente-dia-das-maes-boticario
+kit-granado-presente;marca;1;Kit Granado;kit granado presente;kit granado presente lata;;;;

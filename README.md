@@ -23,7 +23,7 @@ Requer Node.js 22.23 ou mais recente.
 | Caminho | Conteúdo |
 |---|---|
 | `src/config/site.ts` | Nome do site, autora, ID do Google Analytics. Ano e data do Dia das Mães são calculados sozinhos |
-| `data/produtos.csv` | Catálogo de produtos: nome, links de afiliado, preço, data da conferência, páginas onde aparece |
+| `data/produtos.csv` | Catálogo de produtos: nome, links de afiliado, preço, data da conferência (`03/12/2026`), páginas onde aparece. Pode editar no Excel e salvar como CSV UTF-8 |
 | `data/briefings.csv` | Um briefing por página de presente (palavra-chave, ângulo, perfil da leitora, páginas relacionadas) |
 | `src/content/presentes/*.md` | Páginas de presente. O nome do arquivo é a URL. `inicio.md` é a home |
 | `src/data/mensagens.ts` | Mensagens da página de mensagens, por categoria |
