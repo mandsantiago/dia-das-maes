@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import AutoriaData from '../components/AutoriaData.astro';
+import PaginaPresente from '../components/PaginaPresente.astro';
+import { presentesVisiveis, urlDe, type Presente } from '../lib/paginas';
+import { SITE_URL, SITE_NAME, AUTORA } from '../config/site';
+import { comTokens } from '../lib/tokens';
+import { breadcrumbLd, articleLd, faqLd } from '../lib/seo.mjs';
+
+export async function getStaticPaths() {
+  const paginas = await presentesVisiveis();
+  return paginas
+    .filter((p) => p.id !== 'inicio')
+    .map((pagina) => ({ params: { slug: pagina.id }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props as { pagina: Presente };
+const d = comTokens(pagina.data);
+const path = urlDe(pagina.id);
+const migalhas = [{ nome: 'Presente Dia das Mães', path: '/' }, { nome: d.nomeCurto, path }];
+
+const jsonLd = [
+  breadcrumbLd({ site: SITE_URL, itens: migalhas }),
+  articleLd({
+    site: SITE_URL, path, titulo: d.h1, descricao: d.description, imagem: d.ogImage,
+    autora: AUTORA, nomeSite: SITE_NAME,
+    publicadoEm: d.publicadoEm.toISOString(), atualizadoEm: d.atualizadoEm?.toISOString(),
+  }),
+  ...(d.faq.length ? [faqLd(d.faq)] : []),
+];
+---
+<Base title={d.title} description={d.description} ogImage={d.ogImage} ogType="article" jsonLd={jsonLd} noindex={d.status !== 'aprovado'}>
+  <article class="mx-auto max-w-3xl px-4 pt-8 pb-20">
+    <Breadcrumb itens={migalhas} />
+    <h1 class="mt-6 font-display text-3xl font-semibold leading-tight text-gray-900 md:text-5xl">{d.h1}</h1>
+    <div class="mt-4"><AutoriaData publicadoEm={d.publicadoEm} atualizadoEm={d.atualizadoEm} /></div>
+    <p class="mt-6 text-lg leading-relaxed text-gray-700">{d.intro}</p>
+    <PaginaPresente pagina={pagina} />
+  </article>
+</Base>

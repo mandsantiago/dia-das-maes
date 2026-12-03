@@ -1,0 +1,34 @@
+---
+import { DATA_LONGA } from '../config/site';
+const unidades = [
+  { id: 'dias', rotulo: 'dias' },
+  { id: 'horas', rotulo: 'horas' },
+  { id: 'minutos', rotulo: 'min' },
+];
+---
+<div class="inline-flex flex-col items-center gap-3" aria-label={`Contagem regressiva para o Dia das Mães, ${DATA_LONGA}`}>
+  <div class="flex gap-3" id="contador" aria-hidden="true">
+    {unidades.map((u) => (
+      <div class="min-w-[76px] rounded-2xl border border-rose-200/50 bg-white/80 px-4 py-3 text-center backdrop-blur">
+        <div id={`c-${u.id}`} class="font-display text-3xl font-semibold gradiente-texto md:text-4xl">--</div>
+        <div class="mt-1 text-[11px] font-medium uppercase tracking-wider text-gray-500">{u.rotulo}</div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { proximoDiaDasMaes } from '../lib/datas.mjs';
+  const alvo = proximoDiaDasMaes();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  function atualizar() {
+    const ms = alvo.getTime() - Date.now();
+    const set = (id: string, v: string) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    if (ms <= 0) { set('c-dias', '🎉'); set('c-horas', '💐'); set('c-minutos', '💖'); return; }
+    set('c-dias', String(Math.floor(ms / 864e5)));
+    set('c-horas', pad(Math.floor((ms % 864e5) / 36e5)));
+    set('c-minutos', pad(Math.floor((ms % 36e5) / 6e4)));
+  }
+  atualizar();
+  setInterval(atualizar, 30_000);
+</script>

@@ -1,0 +1,43 @@
+---
+import Icone from './Icone.astro';
+
+const links = [
+  { href: '/', texto: 'Presentes' },
+  { href: '/mensagens-dia-das-maes/', texto: 'Mensagens' },
+  { href: '/versiculos-dia-das-maes/', texto: 'Versículos' },
+  { href: '/sobre/', texto: 'Sobre' },
+];
+const atual = Astro.url.pathname;
+---
+<header class="sticky top-0 z-50 border-b border-rose-100/60 bg-white/90 backdrop-blur-xl">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+    <a href="/" class="flex items-center gap-2" aria-label="No Dia das Mães — página inicial">
+      <span class="text-2xl" aria-hidden="true">🌸</span>
+      <span class="font-display text-xl font-semibold gradiente-texto">No Dia das Mães</span>
+    </a>
+    <nav aria-label="Principal" class="hidden md:block">
+      <ul class="flex items-center gap-6 text-sm font-medium text-gray-600">
+        {links.map((l) => (
+          <li><a href={l.href} class:list={['transition-colors hover:text-rose-500', atual === l.href && 'text-rose-600']} aria-current={atual === l.href ? 'page' : undefined}>{l.texto}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <button id="menu-botao" type="button" class="rounded-lg p-2 text-rose-500 hover:bg-rose-50 md:hidden" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+      <Icone nome="menu" tamanho={24} />
+    </button>
+  </div>
+  <nav id="menu-mobile" aria-label="Principal (celular)" class="hidden border-t border-rose-100 bg-white px-4 pb-4 md:hidden">
+    <ul class="flex flex-col text-sm font-medium text-gray-700">
+      {links.map((l) => <li><a href={l.href} class="block py-3 hover:text-rose-500">{l.texto}</a></li>)}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const botao = document.getElementById('menu-botao');
+  const menu = document.getElementById('menu-mobile');
+  botao?.addEventListener('click', () => {
+    const aberto = menu?.classList.toggle('hidden') === false;
+    botao.setAttribute('aria-expanded', String(aberto));
+  });
+</script>

@@ -1,0 +1,23 @@
+---
+import { presentesPublicados, urlDe } from '../lib/paginas';
+interface Props { ids: string[]; titulo?: string }
+const { ids, titulo = 'Veja também' } = Astro.props;
+// Só linka páginas publicadas: rascunho nunca recebe link no site final.
+const publicadas = await presentesPublicados();
+const porId = new Map(publicadas.map((p) => [p.id, p]));
+const lista = ids.map((id) => porId.get(id)).filter((p) => p !== undefined);
+---
+{lista.length > 0 && (
+  <section aria-labelledby="relacionadas" class="mt-16">
+    <h2 id="relacionadas" class="mb-6 font-display text-2xl font-semibold text-gray-900">{titulo}</h2>
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {lista.map((p) => (
+        <li>
+          <a href={urlDe(p.id)} class="block rounded-2xl border border-rose-100 bg-white p-4 transition hover:border-rose-300 hover:shadow-md">
+            <span class="font-semibold text-gray-900">{p.data.h1}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

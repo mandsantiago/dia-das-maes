@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AutoriaData from '../../components/AutoriaData.astro';
+import BotaoCopiar from '../../components/BotaoCopiar.astro';
+import Faq from '../../components/Faq.astro';
+import { SITE_URL, SITE_NAME, AUTORA, ANO } from '../../config/site';
+import { breadcrumbLd, articleLd, faqLd } from '../../lib/seo.mjs';
+
+// Texto: Almeida Revista e Corrigida (ARC). Conferir com a Bíblia antes de publicar novos versículos.
+const versiculos = [
+  { ref: 'Provérbios 31:28', texto: 'Levantam-se seus filhos, e chamam-na bem-aventurada; como também seu marido, que a louva.', uso: 'O mais usado em homenagens: fala dos filhos reconhecendo o valor da mãe.' },
+  { ref: 'Provérbios 31:26', texto: 'Abre a sua boca com sabedoria, e a lei da beneficência está na sua língua.', uso: 'Para a mãe conselheira, que sempre tem a palavra certa.' },
+  { ref: 'Provérbios 31:25', texto: 'A força e a glória são os seus vestidos, e ri-se do dia futuro.', uso: 'Para a mãe forte, que enfrenta tudo com confiança.' },
+  { ref: 'Provérbios 31:10', texto: 'Mulher virtuosa, quem a achará? O seu valor muito excede ao de rubins.', uso: 'Para dizer que ela não tem preço.' },
+  { ref: 'Isaías 66:13', texto: 'Como alguém a quem consola sua mãe, assim eu vos consolarei; e em Jerusalém vós sereis consolados.', uso: 'Para lembrar o colo de mãe, que Deus usa como imagem do próprio cuidado.' },
+  { ref: 'Isaías 49:15', texto: 'Porventura, pode uma mulher esquecer-se tanto de seu filho que cria, que se não compadeça dele, do filho do seu ventre? Mas, ainda que esta se esquecesse, eu, todavia, me não esquecerei de ti.', uso: 'Sobre a força do amor materno, para mensagens mais reflexivas.' },
+  { ref: 'Êxodo 20:12', texto: 'Honra a teu pai e a tua mãe, para que se prolonguem os teus dias na terra que o Senhor, teu Deus, te dá.', uso: 'O mandamento de honrar pai e mãe, bom para cultos e celebrações.' },
+  { ref: 'Salmos 127:3', texto: 'Eis que os filhos são herança do Senhor, e o fruto do ventre, o seu galardão.', uso: 'Para mães recentes e para a mãe de primeira viagem.' },
+  { ref: 'Salmos 139:13', texto: 'Pois possuíste o meu interior; entreteceste-me no ventre de minha mãe.', uso: 'Para gestantes e para falar do começo da vida.' },
+  { ref: 'Provérbios 23:25', texto: 'Alegrem-se teu pai e tua mãe, e regozije-se a que te gerou.', uso: 'Para um cartão alegre, de celebração.' },
+  { ref: 'Provérbios 1:8', texto: 'Filho meu, ouve a instrução de teu pai e não deixes a doutrina de tua mãe.', uso: 'Para agradecer pelos ensinamentos dela.' },
+  { ref: '2 Timóteo 1:5', texto: 'Trazendo à memória a fé não fingida que em ti há, a qual habitou primeiro em tua avó Loide e em tua mãe Eunice, e estou certo de que também habita em ti.', uso: 'Para mães e avós que passaram a fé adiante.' },
+];
+
+const path = '/versiculos-dia-das-maes/';
+const title = `Versículos para o Dia das Mães ${ANO}: ${versiculos.length} passagens bíblicas`;
+const description = 'Versículos bíblicos para o Dia das Mães com a referência e quando usar cada um: no cartão, na mensagem do WhatsApp ou na homenagem da igreja.';
+const h1 = `Versículos para o Dia das Mães`;
+const publicadoEm = new Date('2026-06-26');
+const atualizadoEm = new Date('2026-12-03');
+const migalhas = [{ nome: 'Início', path: '/' }, { nome: 'Versículos', path }];
+
+const faq = [
+  { q: 'Qual o versículo mais usado no Dia das Mães?', a: 'Provérbios 31:28, "Levantam-se seus filhos, e chamam-na bem-aventurada", é um dos mais escolhidos. Provérbios 31:26 e Isaías 66:13 também aparecem bastante em cartões e homenagens.' },
+  { q: 'Que tradução da Bíblia foi usada?', a: 'Os textos seguem a Almeida Revista e Corrigida (ARC). Outras traduções podem ter pequenas diferenças de palavras.' },
+];
+
+const jsonLd = [
+  breadcrumbLd({ site: SITE_URL, itens: migalhas }),
+  articleLd({ site: SITE_URL, path, titulo: h1, descricao: description, autora: AUTORA, nomeSite: SITE_NAME, publicadoEm: publicadoEm.toISOString(), atualizadoEm: atualizadoEm.toISOString() }),
+  faqLd(faq),
+];
+---
+<Base title={title} description={description} ogType="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-3xl px-4 pt-8 pb-20">
+    <Breadcrumb itens={migalhas} />
+    <h1 class="mt-6 font-display text-3xl font-semibold leading-tight text-gray-900 md:text-5xl">{h1}</h1>
+    <div class="mt-4"><AutoriaData publicadoEm={publicadoEm} atualizadoEm={atualizadoEm} /></div>
+    <p class="mt-6 text-lg leading-relaxed text-gray-700">
+      Passagens da Bíblia para homenagear a mãe no cartão, numa mensagem ou na celebração da igreja. Ao lado de cada versículo, uma sugestão de quando usar.
+    </p>
+
+    <ul class="mt-10 space-y-4">
+      {versiculos.map((v) => (
+        <li class="rounded-2xl border border-lavender-100 bg-gradient-to-br from-lavender-50/70 to-white p-5">
+          <div class="flex items-start justify-between gap-4">
+            <h2 class="text-sm font-semibold uppercase tracking-wider text-lavender-600">{v.ref}</h2>
+            <BotaoCopiar texto={`"${v.texto}" (${v.ref})`} class="shrink-0" />
+          </div>
+          <blockquote class="mt-3 font-display text-lg italic leading-relaxed text-gray-800">"{v.texto}"</blockquote>
+          <p class="mt-3 text-sm text-gray-600"><strong class="text-gray-800">Quando usar:</strong> {v.uso}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-xs text-gray-500">Texto bíblico: Almeida Revista e Corrigida (ARC).</p>
+
+    <section class="mt-16 rounded-3xl bg-gradient-to-br from-rose-50 to-lavender-50 p-6 md:p-10">
+      <h2 class="font-display text-2xl font-semibold text-gray-900">Para completar a homenagem</h2>
+      <ul class="mt-4 space-y-2 text-gray-700">
+        <li>→ <a href="/mensagens-dia-das-maes/#evangelicas" class="font-medium text-rose-600 underline">Mensagens evangélicas para o Dia das Mães</a></li>
+        <li>→ <a href="/" class="font-medium text-rose-600 underline">Ideias de presente para o Dia das Mães</a></li>
+      </ul>
+    </section>
+
+    <Faq perguntas={faq} />
+  </article>
+</Base>

@@ -1,0 +1,23 @@
+---
+import { ANO } from '../config/site';
+const anoAtual = new Date().getFullYear();
+---
+<footer class="border-t border-rose-100/60 bg-rose-50/50 py-12">
+  <div class="mx-auto max-w-6xl px-4 text-center">
+    <p class="mb-4 font-display text-lg font-semibold gradiente-texto">No Dia das Mães {ANO}</p>
+    <nav aria-label="Rodapé" class="mb-6">
+      <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-600">
+        <li><a href="/" class="hover:text-rose-500">Presente Dia das Mães</a></li>
+        <li><a href="/mensagens-dia-das-maes/" class="hover:text-rose-500">Mensagens</a></li>
+        <li><a href="/versiculos-dia-das-maes/" class="hover:text-rose-500">Versículos</a></li>
+        <li><a href="/sobre/" class="hover:text-rose-500">Sobre</a></li>
+        <li><a href="/aviso-de-afiliados/" class="hover:text-rose-500">Aviso de afiliados</a></li>
+        <li><a href="/politica-de-privacidade/" class="hover:text-rose-500">Política de privacidade</a></li>
+      </ul>
+    </nav>
+    <p class="mx-auto max-w-2xl text-xs leading-relaxed text-gray-500">
+      Algumas indicações têm links de afiliado: se você comprar por eles, o site pode receber uma comissão, sem custo a mais para você. Preços e disponibilidade mudam com frequência; confira na loja antes de comprar.
+    </p>
+    <p class="mt-4 text-xs text-gray-400">© {anoAtual} No Dia das Mães</p>
+  </div>
+</footer>

@@ -1,0 +1,10 @@
+---
+import { AUTORA } from '../config/site';
+interface Props { publicadoEm: Date; atualizadoEm?: Date }
+const { publicadoEm, atualizadoEm } = Astro.props;
+const data = atualizadoEm ?? publicadoEm;
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<p class="text-sm text-gray-500">
+  {atualizadoEm ? 'Atualizado em' : 'Publicado em'} <time datetime={data.toISOString().slice(0, 10)}>{fmt(data)}</time>{' · '}por <a href={AUTORA.url} class="font-medium text-gray-700 hover:text-rose-500" rel="author">{AUTORA.nome}</a>
+</p>

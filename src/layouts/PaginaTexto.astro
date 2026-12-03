@@ -1,0 +1,19 @@
+---
+// Páginas institucionais simples (Sobre, Política, Aviso).
+import Base from './Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { SITE_URL } from '../config/site';
+import { breadcrumbLd } from '../lib/seo.mjs';
+
+interface Props { title: string; description: string; h1: string; path: string; atualizadoEm: string }
+const { title, description, h1, path, atualizadoEm } = Astro.props;
+const migalhas = [{ nome: 'Início', path: '/' }, { nome: h1, path }];
+---
+<Base title={title} description={description} jsonLd={[breadcrumbLd({ site: SITE_URL, itens: migalhas })]}>
+  <article class="mx-auto max-w-3xl px-4 pt-8 pb-20">
+    <Breadcrumb itens={migalhas} />
+    <h1 class="mt-6 font-display text-3xl font-semibold text-gray-900 md:text-4xl">{h1}</h1>
+    <p class="mt-3 text-sm text-gray-500">Atualizado em {atualizadoEm}</p>
+    <div class="texto mt-8"><slot /></div>
+  </article>
+</Base>

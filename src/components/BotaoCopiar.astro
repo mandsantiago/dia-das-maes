@@ -1,0 +1,33 @@
+---
+import Icone from './Icone.astro';
+interface Props { texto: string; class?: string }
+const { texto, class: classe = '' } = Astro.props;
+---
+<button type="button" class:list={['copiar inline-flex items-center gap-1 rounded-full border border-rose-200 bg-white px-3 py-1.5 text-xs font-medium text-rose-600 transition hover:bg-rose-500 hover:text-white', classe]} data-texto={texto}>
+  <Icone nome="copiar" tamanho={14} />
+  <span>Copiar</span>
+</button>
+
+<script>
+  // Um único listener para todos os botões da página.
+  document.addEventListener('click', async (e) => {
+    const botao = (e.target as HTMLElement).closest<HTMLButtonElement>('button.copiar');
+    if (!botao) return;
+    const texto = botao.dataset.texto ?? '';
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = texto;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand('copy');
+      area.remove();
+    }
+    const rotulo = botao.querySelector('span');
+    if (rotulo) {
+      rotulo.textContent = 'Copiado!';
+      setTimeout(() => (rotulo.textContent = 'Copiar'), 2000);
+    }
+  });
+</script>

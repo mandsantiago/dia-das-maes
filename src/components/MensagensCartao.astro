@@ -1,0 +1,24 @@
+---
+import BotaoCopiar from './BotaoCopiar.astro';
+interface Props { mensagens: string[] }
+const { mensagens } = Astro.props;
+---
+{mensagens.length > 0 && (
+  <section aria-labelledby="cartao" class="mt-16 rounded-3xl bg-gradient-to-br from-rose-50 to-lavender-50 p-6 md:p-10">
+    <h2 id="cartao" class="mb-2 font-display text-2xl font-semibold text-gray-900 md:text-3xl">O que escrever no cartão</h2>
+    <p class="mb-6 text-gray-600">Três frases prontas para acompanhar o presente. Copie e adapte.</p>
+    <ul class="space-y-3">
+      {mensagens.map((m) => (
+        <li class="flex items-start justify-between gap-4 rounded-2xl bg-white p-4 shadow-sm">
+          <p class="leading-relaxed text-gray-700">{m}</p>
+          <BotaoCopiar texto={m} class="shrink-0" />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-sm">
+      <a href="/mensagens-dia-das-maes/" class="font-medium text-rose-600 underline decoration-rose-200 underline-offset-2 hover:decoration-rose-500">Veja mais mensagens para o Dia das Mães</a>
+      {' '}ou{' '}
+      <a href="/versiculos-dia-das-maes/" class="font-medium text-rose-600 underline decoration-rose-200 underline-offset-2 hover:decoration-rose-500">versículos para o cartão</a>.
+    </p>
+  </section>
+)}

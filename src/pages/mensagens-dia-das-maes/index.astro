@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import AutoriaData from '../../components/AutoriaData.astro';
+import BotaoCopiar from '../../components/BotaoCopiar.astro';
+import Faq from '../../components/Faq.astro';
+import { categorias } from '../../data/mensagens';
+import { SITE_URL, SITE_NAME, AUTORA, ANO } from '../../config/site';
+import { breadcrumbLd, articleLd, faqLd } from '../../lib/seo.mjs';
+
+const path = '/mensagens-dia-das-maes/';
+const total = categorias.reduce((n, c) => n + c.itens.length, 0);
+const title = `Mensagem para o Dia das Mães ${ANO}: ${total} textos para copiar`;
+const description = 'Mensagens para o Dia das Mães curtas, emocionantes, para WhatsApp, evangélicas, para sogra, esposa, avó e para a mãe que já partiu. Copie com um clique.';
+const h1 = `Mensagens para o Dia das Mães ${ANO}`;
+const publicadoEm = new Date('2026-06-26');
+const atualizadoEm = new Date('2026-12-03');
+const migalhas = [{ nome: 'Início', path: '/' }, { nome: 'Mensagens', path }];
+
+const faq = [
+  { q: 'Como escrever uma mensagem de Dia das Mães que emocione?', a: 'Cite uma lembrança específica (uma frase que ela sempre diz, um momento difícil em que ela esteve ao seu lado) e diga o que aquilo significou para você. Detalhes reais emocionam mais do que frases grandiosas.' },
+  { q: 'Qual mensagem colocar no cartão do presente?', a: 'Prefira uma mensagem curta, de uma ou duas frases, e assine com o seu nome. Se quiser algo mais longo, escreva uma carta à parte.' },
+  { q: 'O que mandar para a mãe no WhatsApp no Dia das Mães?', a: 'Mande cedo, com uma mensagem curta e pessoal, e complete com uma foto de vocês. Se estiver longe, combine uma videochamada no horário do almoço.' },
+];
+
+const jsonLd = [
+  breadcrumbLd({ site: SITE_URL, itens: migalhas }),
+  articleLd({ site: SITE_URL, path, titulo: h1, descricao: description, autora: AUTORA, nomeSite: SITE_NAME, publicadoEm: publicadoEm.toISOString(), atualizadoEm: atualizadoEm.toISOString() }),
+  faqLd(faq),
+];
+---
+<Base title={title} description={description} ogType="article" jsonLd={jsonLd}>
+  <article class="mx-auto max-w-3xl px-4 pt-8 pb-20">
+    <Breadcrumb itens={migalhas} />
+    <h1 class="mt-6 font-display text-3xl font-semibold leading-tight text-gray-900 md:text-5xl">{h1}</h1>
+    <div class="mt-4"><AutoriaData publicadoEm={publicadoEm} atualizadoEm={atualizadoEm} /></div>
+    <p class="mt-6 text-lg leading-relaxed text-gray-700">
+      Separei {total} mensagens por ocasião: para o cartão do presente, para mandar no WhatsApp, para ler em voz alta no almoço de domingo e para quem vai passar o dia com saudade. Toque em <strong>Copiar</strong> e adapte com um detalhe só de vocês.
+    </p>
+
+    <nav aria-label="Categorias" class="mt-8 rounded-2xl bg-rose-50 p-5">
+      <p class="mb-3 text-sm font-semibold text-gray-900">Ir direto para:</p>
+      <ul class="flex flex-wrap gap-2">
+        {categorias.map((c) => <li><a href={`#${c.id}`} class="inline-block rounded-full bg-white px-3 py-1.5 text-sm text-rose-600 hover:bg-rose-500 hover:text-white">{c.rotulo}</a></li>)}
+      </ul>
+    </nav>
+
+    {categorias.map((c) => (
+      <section id={c.id} aria-labelledby={`t-${c.id}`} class="mt-14 scroll-mt-24">
+        <h2 id={`t-${c.id}`} class="font-display text-2xl font-semibold text-gray-900 md:text-3xl">{c.titulo}</h2>
+        <p class="mt-2 mb-5 text-gray-600">
+          {c.descricao}
+          {c.id === 'evangelicas' && <> <a href="/versiculos-dia-das-maes/" class="font-medium text-rose-600 underline">Ver versículos</a>.</>}
+        </p>
+        <ul class="space-y-3">
+          {c.itens.map((m) => (
+            <li class="flex items-start justify-between gap-4 rounded-2xl border border-rose-100 bg-white p-4">
+              <p class="leading-relaxed text-gray-700">{m}</p>
+              <BotaoCopiar texto={m} class="shrink-0" />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="mt-16 rounded-3xl bg-gradient-to-br from-rose-50 to-lavender-50 p-6 text-center md:p-10">
+      <h2 class="font-display text-2xl font-semibold text-gray-900">Falta o presente?</h2>
+      <p class="mt-2 text-gray-600">Veja ideias separadas por estilo, orçamento e pelo jeito da sua mãe.</p>
+      <a href="/" class="botao-primario mt-6">Ideias de presente para o Dia das Mães</a>
+    </section>
+
+    <Faq perguntas={faq} />
+  </article>
+</Base>
