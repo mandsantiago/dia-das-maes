@@ -1,5 +1,6 @@
 ---
 import Icone from './Icone.astro';
+import { comLinks } from '../lib/links.mjs';
 interface Props { perguntas: { q: string; a: string }[]; titulo?: string }
 const { perguntas, titulo = 'Perguntas frequentes' } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { perguntas, titulo = 'Perguntas frequentes' } = Astro.props;
             <h3 class="text-base">{q}</h3>
             <Icone nome="chevron" tamanho={22} class="shrink-0 text-rose-400 transition-transform group-open:rotate-180" />
           </summary>
-          <p class="px-5 pb-5 leading-relaxed text-gray-600">{a}</p>
+          <p class="px-5 pb-5 leading-relaxed text-gray-600" set:html={comLinks(a)} />
         </details>
       ))}
     </div>

@@ -1,6 +1,7 @@
 ---
 import Icone from './Icone.astro';
 import { faixaDePreco } from '../lib/produtos.mjs';
+import { comLinks } from '../lib/links.mjs';
 
 interface Props {
   produto: {
@@ -31,12 +32,12 @@ const preco = faixaDePreco(p);
   </div>
 
   <div class="mt-4 space-y-3 text-sm leading-relaxed text-gray-700 md:text-base">
-    <p><strong class="text-gray-900">Por que combina:</strong> {porQue}</p>
-    {p.minhaOpiniao && <p class="rounded-xl bg-lavender-50 p-3"><strong class="text-gray-900">Minha opinião:</strong> {p.minhaOpiniao}</p>}
+    <p><strong class="text-gray-900">Por que combina:</strong> <Fragment set:html={comLinks(porQue)} /></p>
+    {p.minhaOpiniao && <p class="rounded-xl bg-lavender-50 p-3"><strong class="text-gray-900">Minha opinião:</strong> <Fragment set:html={comLinks(p.minhaOpiniao)} /></p>}
     {fiqueDeOlho && (
       <p class="flex gap-2 text-gray-600">
         <Icone nome="alerta" tamanho={16} class="mt-1 shrink-0 text-amber-500" />
-        <span><strong class="text-gray-800">Fique de olho:</strong> {fiqueDeOlho}</span>
+        <span><strong class="text-gray-800">Fique de olho:</strong> <Fragment set:html={comLinks(fiqueDeOlho)} /></span>
       </p>
     )}
   </div>

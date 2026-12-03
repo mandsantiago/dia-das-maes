@@ -60,7 +60,7 @@ export function faqLd(perguntas) {
     mainEntity: perguntas.map(({ q, a }) => ({
       '@type': 'Question',
       name: q,
-      acceptedAnswer: { '@type': 'Answer', text: a },
+      acceptedAnswer: { '@type': 'Answer', text: a.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1') },
     })),
   };
 }
