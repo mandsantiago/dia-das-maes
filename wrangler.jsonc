@@ -1,0 +1,9 @@
+// Configuração do Cloudflare Workers: publica o site estático gerado pelo Astro (pasta dist).
+{
+  "name": "dia-das-maes",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
