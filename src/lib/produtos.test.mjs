@@ -39,3 +39,8 @@ test('datas ISO e no formato brasileiro', () => {
   assert.equal(normalizarData('3/12/2026'), '2026-12-03');
   assert.equal(normalizarData(''), null);
 });
+
+test('páginas separadas por vírgula também funcionam', () => {
+  assert.deepEqual(normalizar({ ...base, paginas: 'presente-dia-das-maes-barato, presente-dia-das-maes-para-sogra' }).paginas,
+    ['presente-dia-das-maes-barato', 'presente-dia-das-maes-para-sogra']);
+});

@@ -28,7 +28,7 @@ export function normalizar(linha) {
     conferidoEm: normalizarData(linha.conferido_em),
     imagem: linha.imagem?.trim() || null,
     imagemAlt: linha.imagem_alt?.trim() || '',
-    paginas: (linha.paginas ?? '').split(';').map((s) => s.trim()).filter(Boolean),
+    paginas: (linha.paginas ?? '').split(/[;,]/).map((s) => s.trim()).filter(Boolean),
     minhaOpiniao: linha.minha_opiniao?.trim() || null,
   };
 }
