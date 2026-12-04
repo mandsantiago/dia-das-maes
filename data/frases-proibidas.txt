@@ -1,0 +1,32 @@
+# Uma frase por linha. Se aparecer no texto gerado (sem diferenciar maiúsculas), a página é reprovada.
+# Linhas começando com # são comentários.
+no mundo de hoje
+nos dias de hoje
+é importante ressaltar
+vale ressaltar
+vale a pena ressaltar
+é importante destacar
+em suma
+em resumo
+mergulhar
+mergulhe
+jornada
+nesse sentido
+sendo assim
+além disso, é
+não é apenas
+mais do que um simples
+presente perfeito
+presente ideal para toda mãe
+incrível
+imperdível
+experiência única
+toque especial
+cada detalhe
+fazer a diferença
+sem sombra de dúvidas
+sem dúvida alguma
+desvendar
+universo de
+um verdadeiro
+afinal, ela merece
