@@ -5,9 +5,9 @@ import AutoriaData from '../components/AutoriaData.astro';
 import Contador from '../components/Contador.astro';
 import PaginaPresente from '../components/PaginaPresente.astro';
 import Icone from '../components/Icone.astro';
-import { presentesPublicados, urlDe } from '../lib/paginas';
+import { presentesPorGrupo, urlDe } from '../lib/paginas';
 import { comTokens } from '../lib/tokens';
-import { SITE_URL, SITE_NAME, AUTORA, GRUPOS, DATA_LONGA, type Grupo } from '../config/site';
+import { SITE_URL, SITE_NAME, AUTORA, DATA_LONGA } from '../config/site';
 import { websiteLd, organizationLd, articleLd, faqLd } from '../lib/seo.mjs';
 
 const pagina = await getEntry('presentes', 'inicio');
@@ -15,10 +15,8 @@ if (!pagina) throw new Error('Falta src/content/presentes/inicio.md');
 const d = comTokens(pagina.data);
 
 // "Encontre o presente certo": todas as páginas publicadas, agrupadas.
-const publicadas = (await presentesPublicados()).filter((p) => p.id !== 'inicio' && p.data.grupo !== 'base');
-const grupos = (Object.keys(GRUPOS) as Grupo[])
-  .map((g) => ({ nome: GRUPOS[g], paginas: publicadas.filter((p) => p.data.grupo === g) }))
-  .filter((g) => g.paginas.length > 0);
+const grupos = await presentesPorGrupo();
+const atalhos = grupos.flatMap((g) => g.paginas);
 
 const jsonLd = [
   websiteLd({ site: SITE_URL, nome: SITE_NAME }),
@@ -43,6 +41,16 @@ const jsonLd = [
       <div class="mt-8">
         <a href="#lista" class="botao-primario">Ver as ideias de presente <Icone nome="seta" tamanho={16} class="rotate-90" /></a>
       </div>
+      {atalhos.length > 0 && (
+        <nav aria-label="Ideias de presente por tema" class="mt-8">
+          <p class="mb-3 text-sm font-medium text-gray-500">Ou vá direto ao que procura:</p>
+          <ul class="flex flex-wrap justify-center gap-2">
+            {atalhos.map((p) => (
+              <li><a href={urlDe(p.id)} class="block rounded-full border border-rose-200 bg-white/80 px-4 py-2 text-sm font-medium text-gray-700 transition hover:border-rose-400 hover:text-rose-600 hover:shadow-sm">{p.data.nomeCurto}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <div class="mt-6 flex justify-center"><AutoriaData publicadoEm={d.publicadoEm} atualizadoEm={d.atualizadoEm} /></div>
     </div>
   </section>
