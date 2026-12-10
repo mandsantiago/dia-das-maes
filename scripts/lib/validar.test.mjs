@@ -52,6 +52,14 @@ test('números: preço, porcentagem e especificação inventada', () => {
   assert.doesNotMatch(erros, /1200/); // 1200 está nos dados
 });
 
+test('números: faixa de preço do briefing é permitida', () => {
+  const g = base();
+  g.intro = 'Separamos ideias de até R$ 60 e algumas abaixo de R$50.';
+  assert.deepEqual(validarNumeros(g, 'custam até R$60\nO que dar de presente para mãe de até R$50?'), []);
+  g.intro = 'Este custa R$ 89,90.';
+  assert.match(validarNumeros(g, 'custam até R$60').join(' | '), /R\$ 89/);
+});
+
 test('título e descrição: tamanho e duplicados', () => {
   const g = base(); g.title = 'x'.repeat(61); g.description = 'curta';
   const erros = validarTituloDescricao(g, [{ id: 'outra', title: 'x'.repeat(61), description: 'y' }]).join(' | ');

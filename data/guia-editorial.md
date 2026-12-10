@@ -17,7 +17,7 @@ Filhos, filhas, genros, noras, parceiros e netos procurando um presente para uma
 ## Regras de conteúdo (obrigatórias)
 
 1. **Nunca invente** produto, marca, modelo, especificação técnica, preço, loja, prazo de entrega, estatística ou pesquisa. Fale só do que está nos dados recebidos e de conhecimento geral sobre o tipo de produto.
-2. Não cite valores em reais nem porcentagens. Preços aparecem no card, vindos da planilha.
+2. Nunca cite o preço de um produto nem porcentagens. Preços aparecem no card, vindos da planilha. Uma faixa de valor (por exemplo, "até R$ 60") só pode aparecer se estiver escrita no briefing, com o mesmo número.
 3. Não prometa resultados de saúde. Massageadores, chás, aromaterapia e afins: sem promessas terapêuticas.
 4. Cada produto precisa de um "por que combina" **específico para o perfil desta página**, e não genérico.
 5. "Fique de olho" é um cuidado prático e honesto antes de comprar (voltagem, tamanho, prazo de personalização, alergias, troca), em uma frase.

@@ -47,9 +47,12 @@ export function validarIds(g, idsEsperados) {
 export function validarNumeros(g, textoDosDados) {
   const erros = [];
   const texto = textoDaPagina(g) + '\n' + g.title + '\n' + g.description;
-  if (/R\$\s?\d/.test(texto)) erros.push('cita preço em reais (preço só vem da planilha)');
-  if (/\d\s?%/.test(texto)) erros.push('cita porcentagem');
   const permitidos = new Set(ANOS(textoDosDados).match(/\d{2,}/g) ?? []);
+  // Valor em reais só passa se estiver no briefing (ex.: a faixa "até R$ 60" da página de presentes baratos).
+  const valores = [...texto.matchAll(/R\$\s?(\d[\d.]*)(?:,\d{2})?/g)].map((m) => m[1].replace(/\./g, ''));
+  const valoresInventados = [...new Set(valores.filter((v) => !permitidos.has(v)))];
+  if (valoresInventados.length) erros.push(`cita valor em reais que não está no briefing: R$ ${valoresInventados.join(', R$ ')} (preço de produto só vem da planilha)`);
+  if (/\d\s?%/.test(texto)) erros.push('cita porcentagem');
   const inventados = [...new Set(ANOS(texto).match(/\d{3,}/g) ?? [])].filter((n) => !permitidos.has(n) && !/^20\d\d$/.test(n));
   if (inventados.length) erros.push(`números que não estão nos dados: ${inventados.join(', ')}`);
   return erros;
